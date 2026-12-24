@@ -1,103 +1,29 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#e8899b" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="stylesheet" href="./src/style.css" />
-    <title>落子有方 · 五子棋陪练</title>
-  </head>
-  <body>
-    <main class="app-shell">
-      <header class="topbar">
-        <div class="brand-mark" aria-hidden="true">五</div>
-        <div>
-          <p class="eyebrow">GOMOKU COMPANION</p>
-          <h1>落子有方</h1>
-        </div>
-        <div class="topbar-note">陪她下一盘，边下边学</div>
-      </header>
-
-      <section class="game-layout">
-        <section class="board-column" aria-label="五子棋对局区域">
-          <div class="game-heading">
-            <div>
-              <span class="live-dot"></span>
-              <span id="gameState">准备开局</span>
-            </div>
-            <span class="turn-label" id="turnLabel">轮到你 · 黑棋</span>
-          </div>
-          <div class="board-wrap">
-            <canvas id="board" aria-label="15乘15五子棋棋盘" role="img"></canvas>
-          </div>
-          <div class="board-footer">
-            <div class="legend"><span class="stone black"></span> 你执黑 <span class="stone white"></span> 我执白</div>
-            <div class="move-count">第 <strong id="moveCount">0</strong> 手</div>
-          </div>
-        </section>
-
-        <aside class="coach-panel" aria-label="陪练提示">
-          <div class="coach-intro">
-            <div class="coach-avatar" aria-label="蝴蝶结猫咪教练">
-              <span class="cat-ear cat-ear-left"></span>
-              <span class="cat-ear cat-ear-right"></span>
-              <span class="cat-eye cat-eye-left"></span>
-              <span class="cat-eye cat-eye-right"></span>
-              <span class="cat-nose"></span>
-              <span class="cat-bow cat-bow-left"></span>
-              <span class="cat-bow cat-bow-right"></span>
-              <span class="cat-bow cat-bow-knot"></span>
-            </div>
-            <div>
-              <p class="eyebrow">KITTY'S BOARD CLUB</p>
-              <h2>喵喵教练</h2>
-              <span class="coach-tag">今天也要赢得可爱</span>
-            </div>
-          </div>
-
-          <section class="recommendation">
-            <div class="section-kicker">喵喵推荐 · 当前落点</div>
-            <div class="recommend-main">
-              <div class="target-icon" aria-hidden="true">⌖</div>
-              <div>
-                <h3 id="recommendationTitle">先占天元，稳稳开局</h3>
-                <p id="recommendationText">黑棋第一手推荐落在棋盘正中。这里的延展方向最多，最容易建立主动权。</p>
-              </div>
-            </div>
-            <div class="confidence-row">
-              <span>局面优势</span>
-              <strong id="winRate">50%</strong>
-            </div>
-            <div class="confidence-bar"><span id="confidenceFill"></span></div>
-          </section>
-
-          <section class="lesson-card">
-            <div class="section-kicker">猫咪课堂 · 这一手学什么</div>
-            <h3 id="lessonTitle">中心比边角更有价值</h3>
-            <p id="lessonText">开局优先争夺中心，棋子向四个方向都能发展。不要急着贴着对方落子。</p>
-          </section>
-
-          <div class="coach-actions">
-            <button class="button primary" id="newGame"><span>＋</span> 新开一局</button>
-            <button class="button secondary" id="undoMove"><span>↶</span> 悔棋</button>
-          </div>
-          <p class="privacy-note">提示基于棋型与局面搜索生成，适合学习思路，不是专业引擎裁判。</p>
-        </aside>
-      </section>
-
-      <footer class="page-footer">
-        <span>黑棋先行 · 五子连线即胜</span>
-        <span>把每一步，走成自己的节奏</span>
-      </footer>
-    </main>
-    <nav class="mobile-actions" aria-label="快捷操作">
-      <button class="mobile-action" id="mobileUndo"><span>↶</span>悔棋</button>
-      <button class="mobile-action mobile-action-primary" id="mobileNewGame"><span>＋</span>新开一局</button>
-    </nav>
-    <script defer src="./src/main.js"></script>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#e8899b" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="./src/style.css" />
+<title>落子有方 · 五子棋陪练</title>
+</head>
+<body>
+<div class="snowfall" aria-hidden="true"><span class="snowflake snowflake-one">✦</span><span class="snowflake snowflake-two">·</span><span class="snowflake snowflake-three">✧</span><span class="snowflake snowflake-four">·</span></div>
+<main class="app-shell">
+<header class="topbar"><div class="brand-mark" aria-hidden="true">五</div><div><p class="eyebrow">GOMOKU COMPANION</p><h1>落子有方</h1></div><div class="topbar-note">陪她下一盘，边下边学</div></header>
+<div class="holiday-ribbon" role="note"><span class="ribbon-ornament" aria-hidden="true">★</span><span>喵喵的圣诞棋局</span><span class="ribbon-divider" aria-hidden="true"></span><span class="ribbon-subtitle">愿每一步都落在温柔的节奏里</span><span class="ribbon-ornament" aria-hidden="true">★</span></div>
+<section class="game-layout"><section class="board-column" aria-label="五子棋对局区域"><div class="game-heading"><div><span class="live-dot"></span><span id="gameState">准备开局</span></div><span class="turn-label" id="turnLabel">轮到你 · 黑棋</span></div><div class="board-wrap"><canvas id="board" aria-label="15乘15五子棋棋盘" role="img"></canvas></div><div class="board-footer"><div class="legend"><span class="stone black"></span> 你执黑 <span class="stone white"></span> 我执白</div><div class="move-count">第 <strong id="moveCount">0</strong> 手</div></div></section>
+<aside class="coach-panel" aria-label="陪练提示"><div class="coach-intro"><div class="coach-avatar" aria-label="蝴蝶结猫咪教练"><span class="cat-hat" aria-hidden="true"><i></i></span><span class="cat-ear cat-ear-left"></span><span class="cat-ear cat-ear-right"></span><span class="cat-eye cat-eye-left"></span><span class="cat-eye cat-eye-right"></span><span class="cat-nose"></span><span class="cat-bow cat-bow-left"></span><span class="cat-bow cat-bow-right"></span><span class="cat-bow cat-bow-knot"></span><span class="cat-cheek cat-cheek-left"></span><span class="cat-cheek cat-cheek-right"></span></div><div><p class="eyebrow">KITTY'S BOARD CLUB</p><h2>喵喵教练</h2><span class="coach-tag">今天也要赢得可爱</span></div></div>
+<section class="recommendation"><div class="section-kicker">喵喵推荐 · 当前落点</div><div class="recommend-main"><div class="target-icon" aria-hidden="true">⌖</div><div><h3 id="recommendationTitle">先占天元，稳稳开局</h3><p id="recommendationText">黑棋第一手推荐落在棋盘正中。这里的延展方向最多，最容易建立主动权。</p></div></div><div class="confidence-row"><span>局面优势</span><strong id="winRate">50%</strong></div><div class="confidence-bar"><span id="confidenceFill"></span></div></section>
+<section class="lesson-card"><div class="section-kicker">猫咪课堂 · 这一手学什么</div><h3 id="lessonTitle">中心比边角更有价值</h3><p id="lessonText">开局优先争夺中心，棋子向四个方向都能发展。不要急着贴着对方落子。</p></section>
+<div class="gift-note" aria-hidden="true"><span class="gift-box"><i></i></span><span>今天的好棋，打包成一份小礼物</span></div>
+<div class="coach-actions"><button class="button primary" id="newGame"><span>＋</span> 新开一局</button><button class="button secondary" id="undoMove"><span>↶</span> 悔棋</button></div><p class="privacy-note">提示基于棋型与局面搜索生成，适合学习思路，不是专业引擎裁判。</p></aside></section>
+<footer class="page-footer"><span>黑棋先行 · 五子连线即胜</span><span>把每一步，走成自己的节奏</span></footer></main>
+<nav class="mobile-actions" aria-label="快捷操作"><button class="mobile-action" id="mobileUndo"><span>↶</span>悔棋</button><button class="mobile-action mobile-action-primary" id="mobileNewGame"><span>＋</span>新开一局</button></nav>
+<script defer src="./src/main.js"></script>
+</body>
 </html>
