@@ -1,5 +1,5 @@
-const CACHE_NAME = 'luoziyoufang-v2';
-const APP_SHELL = ['./', './index.html', './src/main.js', './src/style.css', './manifest.webmanifest', './icon.svg'];
+const CACHE_NAME = 'luoziyoufang-v3';
+const APP_SHELL = ['./', './index.html', './src/main.js?v=142109c', './src/style.css', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: 'reload' })))));
@@ -7,7 +7,7 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.delete('luoziyoufang-v1'));
+  event.waitUntil(Promise.all(['luoziyoufang-v1', 'luoziyoufang-v2'].map((key) => caches.delete(key))));
   self.clients.claim();
 });
 
